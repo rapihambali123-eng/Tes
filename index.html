@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun! 🎉🎆 + Musik</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(-45deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            max-width: 500px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .cake {
+            font-size: 4rem;
+            margin: 1rem 0;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #e74c3c;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .name-input {
+            font-size: 1.5rem;
+            padding: 15px;
+            border: 3px solid #f39c12;
+            border-radius: 50px;
+            margin: 20px 0;
+            width: 80%;
+            max-width: 300px;
+            text-align: center;
+            font-weight: bold;
+            background: linear-gradient(45deg, #fff, #ffeaa7);
+            transition: all 0.3s ease;
+        }
+
+        .name-input:focus {
+            outline: none;
+            border-color: #e74c3c;
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .message {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin: 20px 0;
+            line-height: 1.6;
+            min-height: 100px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+        }
+
+        .message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #e74c3c, #f39c12);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(231, 76, 60, 0.4);
+        }
+
+        /* 🎵 AUDIO PLAYER 🎵 */
+        .music-controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.95);
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            backdrop-filter: blur(15px);
+            z-index: 100;
+            min-width: 200px;
+            text-align: center;
+        }
+
+        .music-btn {
+            background: linear-gradient(45deg, #9b59b6, #e74c3c);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin: 5px;
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(155, 89, 182, 0.4);
+        }
+
+        .music-btn:hover, .music-btn.active {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(155, 89, 182, 0.6);
+        }
+
+        .volume-control {
+            width: 100px;
+            height: 6px;
+            border-radius: 3px;
+            background: #ddd;
+            outline: none;
+            margin: 10px 0;
+            -webkit-appearance: slider-vertical;
+            writing-mode: bt-lr;
+        }
+
+        .track-info {
+            font-size: 0.9rem;
+            color: #2c3e50;
+            margin-top: 5px;
+            font-weight: bold;
+        }
+
+        /* 🔥 FIREWORKS CSS FIX 🔥 */
+        .fireworks {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .firework {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px currentColor;
+        }
+
+        .firework-explosion {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            box-shadow: 0 0 20px currentColor;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            box-shadow: 0 0 8px currentColor;
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 2rem; }
+            .cake { font-size: 3rem; }
+            .container { padding: 2rem 1.5rem; margin: 1rem; }
+            .music-controls { right: 10px; top: 10px; padding: 10px; min-width: 180px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 🎵 AUDIO PLAYER 🎵 -->
+    <div class="music-controls">
+        <div style="margin-bottom: 10px;">
+            <button class="music-btn" id="playBtn" title="Play">▶️</button>
+            <button class="music-btn" id="pauseBtn" title="Pause">⏸️</button>
+            <button class="music-btn" id="stopBtn" title="Stop">⏹️</button>
+        </div>
+        <input type="range" class="volume-control" id="volumeSlider" min="0" max="1" step="0.1" value="0.4">
+        <div class="track-info" id="trackInfo">Omedetto.mp3 🎵</div>
+        <audio id="birthdayAudio" loop preload="auto">
+            <source src="Omedetto.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+    
+    <div class="fireworks" id="fireworks"></div>
+    
+    <div class="container">
+        <div class="cake">🎂</div>
+        <h1>Selamat Ulang Tahun!</h1>
+        
+        <input type="text" class="name-input" id="nameInput" placeholder="Masukkan nama kamu..." maxlength="20">
+        
+        <button class="btn" onclick="generateMessage()">🎉 Buat Ucapan + Kembang Api + Musik 🎵</button>
+        
+        <div class="message" id="message">
+            Ketik nama → Klik tombol → <strong>BOOM! 🎆 Musik + Kembang Api!</strong>
+        </div>
+        
+        <button class="btn" onclick="launchFireworks()">🚀 TEST KEMBANG API SEKARANG</button>
+    </div>
+
+    <script>
+        // 🎵 AUDIO MANAGER 🎵
+        class BirthdayAudioManager {
+            constructor() {
+                this.audio = document.getElementById('birthdayAudio');
+                this.playBtn = document.getElementById('playBtn');
+                this.pauseBtn = document.getElementById('pauseBtn');
+                this.stopBtn = document.getElementById('stopBtn');
+                this.volumeSlider = document.getElementById('volumeSlider');
+                this.init();
+            }
+            
+            init() {
+                this.playBtn.onclick = () => this.play();
+                this.pauseBtn.onclick = () => this.pause();
+                this.stopBtn.onclick = () => this.stop();
+                this.volumeSlider.oninput = (e) => this.audio.volume = e.target.value;
+            }
+            
+            play() { 
+                this.audio.play().catch(() => alert('Klik tombol ucapan dulu! 🎵'));
+                this.playBtn.classList.add('active');
+            }
+            pause() { 
+                this.audio.pause(); 
+                this.playBtn.classList.remove('active');
+            }
+            stop() { 
+                this.audio.pause(); 
+                this.audio.currentTime = 0; 
+                this.playBtn.classList.remove('active');
+            }
+        }
+        
+        const audioManager = new BirthdayAudioManager();
+
+        // 🔥 FIREWORKS FUNCTION FIX 100% 🔥
+        function launchFireworks() {
+            console.log("🚀 LAUNCHING FIREWORKS!"); // Debug
+            const container = document.getElementById('fireworks');
+            
+            // Clear existing fireworks
+            container.innerHTML = '';
+            
+            // Launch 15 fireworks
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => createFirework(container), i * 150);
+            }
+        }
+
+        function createFirework(container) {
+            const x = Math.random() * (window.innerWidth - 20) + 10;
+            const rocket = document.createElement('div');
+            rocket.className = 'firework';
+            rocket.style.left = x + 'px';
+            rocket.style.bottom = '0px';
+            rocket.style.background = `hsl(${Math.random() * 360}, 100%, 60%)`;
+            
+            container.appendChild(rocket);
+            
+            // Rocket launch
+            const rocketAnim = rocket.animate([
+                { transform: 'translateY(0px) scale(1)', opacity: 1 },
+                { transform: `translateY(-${window.innerHeight * 0.7}px) scale(0.5)`, opacity: 1 }
+            ], {
+                duration: 1000 + Math.random() * 500,
+                easing: 'ease-out'
+            });
+            
+            rocketAnim.onfinish = () => {
+                rocket.remove();
+                explodeFirework(container, x, window.innerHeight * 0.3);
+            };
+        }
+
+        function explodeFirework(container, x, y) {
+            // Main explosion
+            const colors = ['#ff6b6b', '#feca57', '#48dbfb', '#ff9ff3', '#ffd700', '#00d4aa'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            
+            const explosion = document.createElement('div');
+            explosion.className = 'firework-explosion';
+            explosion.style.left = (x - 6) + 'px';
+            explosion.style.top = (y - 6) + 'px';
+            explosion.style.background = color;
+            
+            container.appendChild(explosion);
+            
+            explosion.animate([
+                { transform: 'scale(0)', opacity: 1 },
+                { transform: 'scale(12)', opacity: 0 }
+            ], {
+                duration: 800,
+                easing: 'ease-out'
+            }).onfinish = () => explosion.remove();
+            
+            // 30 sparkles!
+            for (let i = 0; i < 30; i++) {
+                createSparkle(container, x, y, color);
+            }
+        }
+
+        function createSparkle(container, x, y, color) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = x + 'px';
+            sparkle.style.top = y + 'px';
+            sparkle.style.background = color;
+            
+            const angle = (Math.PI * 2 * Math.random());
+            const vel = 50 + Math.random() * 150;
+            const vx = Math.cos(angle) * vel;
+            const vy = Math.sin(angle) * vel;
+            
+            container.appendChild(sparkle);
+            
+            sparkle.animate([
+                { transform: 'translate(0, 0) scale(0)', opacity: 1 },
+                { transform: `translate(${vx}px, ${vy}px) scale(1)`, opacity: 0 }
+            ], {
+                duration: 600 + Math.random() * 600,
+                easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+            }).onfinish = () => sparkle.remove();
+        }
+
+        // Generate message + fireworks + music
+        function generateMessage() {
+            const name = document.getElementById('nameInput').value || 'Teman';
+            const messages = [
+                `🎉 Selamat ulang tahun ${name}! 🎉 Semoga tahun ini penuh kebahagiaan! ✨`,
+                `🥳 HBD ${name}! 🎂 Hidup makin berwarna! 🌈`,
+                `🎈 Selamat bertambah umur ${name}! 🎁 Tetap semangat! ⭐`,
+                `🎊 Happy Birthday ${name}! 🎊 Berkah melimpah! 🙏✨`,
+                `🎂 ${name}, selamat ya! 🎉 Selalu bahagia! ❤️`
+            ];
+            
+            document.getElementById('message').innerHTML = messages[Math.floor(Math.random() * 5)];
+            document.getElementById('message').classList.add('show');
+            
+            // AUTO: Music + Fireworks
+            setTimeout(() => {
+                audioManager.play();
+                launchFireworks();
+            }, 300);
+        }
+
+        // Enter key support
+        document.getElementById('nameInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') generateMessage();
+        });
+
+        // Auto fireworks every 12s
+        setInterval(() => {
+            if (Math.random() > 0.6) launchFireworks();
+        }, 12000);
+
+        window.onload = () => {
+            document.getElementById('nameInput').focus();
+            console.log("✅ READY! Klik 'TEST KEMBANG API' untuk test!");
+        };
+    </script>
+</body>
+</html>
